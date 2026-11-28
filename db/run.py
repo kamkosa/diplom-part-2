@@ -1,14 +1,8 @@
-# -*- coding: utf-8 -*-
-"""Запуск SQL-запросов к базе стенда без psql — через драйвер psycopg.
+# запуск sql через psycopg, потому что psql я так и не поставила
+# python db/run.py --host <хост стенда> sql/01_задание_курьеры_в_доставке.sql
+# application_name подставляется сам из первой части хоста, без него прокси не понимает, к какому стенду идти
 
-Использование:
-  python db/run.py --host <хост_стенда> sql/01_задание_курьеры_в_доставке.sql
-  python db/run.py --host <хост_стенда> -c "select count(*) from \"Orders\""
-  python db/run.py --host <хост_стенда> --check      только проверка соединения
 
-Прокси PostgreSQL выбирает стенд по application_name, поэтому он подставляется
-автоматически из первой части имени хоста (идентификатор стенда).
-"""
 import argparse
 import io
 import os
@@ -18,13 +12,7 @@ import psycopg
 
 
 def connect(args):
-    """Подключение к базе стенда.
-
-    Прокси PostgreSQL определяет, к какому именно стенд-контейнеру идти, по
-    application_name — если его не задать, сервер отвечает
-    «FATAL: Cannot determine server UUID». Поэтому по умолчанию берём первую
-    часть имени хоста (идентификатор стенда).
-    """
+ # без application_name сервер отвечает FATAL: Cannot determine server UUID
     app_name = args.app_name or args.host.split('.')[0]
     return psycopg.connect(
         host=args.host, port=args.port, user=args.user, password=args.password,
@@ -49,12 +37,6 @@ def print_table(cols, rows):
 
 
 def split_statements(sql: str):
-    """Разбивает текст .sql на запросы.
-
-    Фрагмент считается запросом, если в нём есть хотя бы одна строка, не являющаяся
-    комментарием. Старая версия отбрасывала весь фрагмент, если он начинался с `--`,
-    из-за чего файлы с пояснениями выполнялись вхолостую.
-    """
     parts = []
     for chunk in sql.split(';'):
         body = chunk.strip()
@@ -113,7 +95,6 @@ def main():
         print('\nЧто попробовать:')
         print('  1) проверить порт: Test-NetConnection <хост> -Port 5432')
         print('  2) спросить у наставника точные host/port/sslmode для psql')
-        print('  3) если нужен именно psql — запустить Docker Desktop и использовать db/psql.ps1')
         sys.exit(1)
 
     with conn:
