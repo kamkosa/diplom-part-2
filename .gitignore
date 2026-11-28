@@ -1,0 +1,18 @@
+﻿# служебное
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+# артефакты прогонов
+.pytest_cache/
+allure_results/
+reports/
+*.log
+
+# секреты и локальные настройки
+.env
+credentials.json

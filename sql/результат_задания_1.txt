@@ -1,0 +1,12 @@
+подключение: morty@20f43ad5-2be8-4d6b-9aaa-0309875557cb.serverhub.praktikum-services.ru:5432/scooter_rent
+соединение установлено: PostgreSQL 11.18 (Debian 11.18-0+deb10u1) on x86_64-pc-linux-gnu, compiled by gc
+
+########## 01_задание_курьеры_в_доставке.sql ##########
+
+--- 01_задание_курьеры_в_доставке.sql: запрос 1 из 1 ---
+-- задание 1: логины курьеров и сколько у них заказов в доставке -- левый джойн, чтобы курьеры без таких заказов тоже попали в ответ, с нулём select c.login, count(o.id) as orders_in_delivery from "Couriers" as c left join "Orders" as o on o."courierId" = c.id and o."inDelivery" = true group by c.lo
+login    | orders_in_delivery
+-----------------------------
+courierA | 4                 
+courierB | 2                 
+(2 строк)
