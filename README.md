@@ -39,3 +39,4 @@ pytest --base-url=https://<адрес стенда>
 ## баг
 - после завершения заказа в базе остаётся inDelivery=true; статус сервер считает по finished, поэтому в интерфейсе всё правильно, а вот запрос "сколько заказов в доставке" завышает число (см. sql/результат_задание_1.txt, у courierA 4 вместо 2)
 - finish заодно перезаписывает deliveryDate текущим временем
+- оформлен баг apitest-1 (https://docs.google.com/spreadsheets/d/1Zve6QamF7rD7m39ITqJc5Wdrt1H3wlzUru06U7WFCBs/edit?gid=1186534874#gid=1186534874&range=8:8)
